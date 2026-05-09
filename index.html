@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="하루 할일 목록 관리 앱 - 매일의 할일을 체크하고 관리하세요">
+    <title>오늘의 할일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="date-section">
+                <h1 id="current-date" class="date-text"></h1>
+                <p id="current-day" class="day-text"></p>
+            </div>
+            <div class="time-section">
+                <span id="current-time" class="time-text"></span>
+            </div>
+        </header>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="progress-label">오늘의 진행률</span>
+                <span id="progress-percent" class="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-summary" class="progress-summary">할일을 추가해보세요!</p>
+        </div>
+
+        <!-- Input -->
+        <form id="todo-form" class="input-section">
+            <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <input type="text" id="todo-input" class="todo-input" placeholder="새로운 할일을 입력하세요..." autocomplete="off" maxlength="100">
+            </div>
+            <button type="submit" id="add-btn" class="add-btn">
+                추가
+            </button>
+        </form>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all" id="filter-all">
+                전체 <span id="count-all" class="tab-count">0</span>
+            </button>
+            <button class="filter-tab" data-filter="active" id="filter-active">
+                진행중 <span id="count-active" class="tab-count">0</span>
+            </button>
+            <button class="filter-tab" data-filter="completed" id="filter-completed">
+                완료 <span id="count-completed" class="tab-count">0</span>
+            </button>
+        </div>
+
+        <!-- Todo List -->
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                <path d="M9 14l2 2 4-4"/>
+            </svg>
+            <p class="empty-text">아직 할일이 없어요</p>
+            <p class="empty-subtext">위에서 새로운 할일을 추가해보세요</p>
+        </div>
+
+        <!-- Footer Actions -->
+        <div id="footer-actions" class="footer-actions">
+            <button id="clear-completed-btn" class="clear-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                </svg>
+                완료 항목 삭제
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
