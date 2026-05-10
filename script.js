@@ -148,8 +148,8 @@ function renderTodos() {
             : `${formatTime(todo.createdAt)} 생성`;
 
         li.innerHTML = `
-            <input type="checkbox" class="todo-checkbox" 
-                   id="check-${todo.id}" 
+            <input type="checkbox" class="todo-checkbox"
+                   id="check-${todo.id}"
                    ${todo.completed ? 'checked' : ''}>
             <div class="todo-content">
                 <label class="todo-text" for="check-${todo.id}">${escapeHtml(todo.text)}</label>
@@ -178,7 +178,6 @@ function renderTodos() {
             </div>
         `;
 
-        // Event listeners
         const checkbox = li.querySelector('.todo-checkbox');
         checkbox.addEventListener('change', () => toggleTodo(todo.id));
 
@@ -211,7 +210,6 @@ function updateCounts() {
     countActive.textContent = active;
     countCompleted.textContent = completed;
 
-    // Show/hide clear button
     if (completed > 0) {
         footerActions.classList.remove('hidden');
     } else {
